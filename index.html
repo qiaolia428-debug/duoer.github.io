@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Handmade Crochet Doll Showcase</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+        body {
+            background-color: #fff3f7;
+            margin: 0;
+        }
+        .container {
+            display: flex;
+        }
+        /* 左侧菜单 */
+        .sidebar {
+            width: 180px;
+            background: #ffd6e3;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .sidebar h3 {
+            margin-top: 0;
+            color: #d14d72;
+        }
+        .sidebar button {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+            border: none;
+            background: #ffffff;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            color: #d14d72;
+        }
+        .sidebar button:hover {
+            background: #ff9db3;
+            color: white;
+        }
+        /* 右侧内容区 */
+        .content-area {
+            flex: 1;
+            padding: 30px;
+        }
+        .content-area h2 {
+            color: #d14d72;
+        }
+        /* 分组显示控制 */
+        .anime-group {
+            display: none;
+        }
+        .anime-group.active {
+            display: block;
+        }
+        /* 玩偶卡片 */
+        .doll-card {
+            background: white;
+            width: 260px;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 10px;
+            display: inline-block;
+            vertical-align: top;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .doll-card img {
+            width: 100%;
+            border-radius: 8px;
+        }
+        .doll-card h4 {
+            margin: 10px 0 5px;
+            color: #d14d72;
+        }
+        .doll-card p {
+            font-size: 14px;
+            color: #666;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 左侧菜单 -->
+        <div class="sidebar">
+            <h3>Menu</h3>
+            <button onclick="showGroup('linkspace')">Love and Deepspace</button>
+            <button onclick="showGroup('sakura')">Cardcaptor Sakura</button>
+            <button onclick="showGroup('kimetsu')">Demon Slayer</button>
+        </div>
+        <!-- 右侧内容 -->
+        <div class="content-area">
+            <!-- Love and Deepspace -->
+            <div id="linkspace" class="anime-group active">
+                <h2>Love and Deepspace Crochet Dolls</h2>
+                <div class="doll-card">
+                    <img src="linkspace-1.jpg" alt="Love and Deepspace hair clip">
+                    <h4>Theme Hair Clip</h4>
+                    <p>Handmade crochet theme hair clip.</p>
+                </div>
+                <div class="doll-card">
+                    <img src="linkspace-2.jpg" alt="Small Christmas tree doll">
+                    <h4>Small Christmas Tree Doll</h4>
+                    <p>Cute handmade crochet Christmas tree ornament.</p>
+                </div>
+            </div>
+            <!-- Cardcaptor Sakura -->
+            <div id="sakura" class="anime-group">
+                <h2>Cardcaptor Sakura Crochet Dolls</h2>
+                <div class="doll-card">
+                    <img src="sakura-1.jpg" alt="20cm Sakura doll in battle costume">
+                    <h4>20cm Sakura Doll (Battle Outfit)</h4>
+                    <p>Sakura wearing her magic battle costume.</p>
+                </div>
+                <div class="doll-card">
+                    <img src="sakura-2.jpg" alt="Sakura doll with hat">
+                    <h4>Sakura Doll with Hat</h4>
+                    <p>Small and lovely Sakura doll with a hat.</p>
+                </div>
+            </div>
+            <!-- Demon Slayer -->
+            <div id="kimetsu" class="anime-group">
+                <h2>Demon Slayer Crochet Dolls</h2>
+                <div class="doll-card">
+                    <img src="kimetsu-1.jpg" alt="Tomioka Giyuu doll">
+                    <h4>Tomioka Giyuu Doll</h4>
+                    <p>Crochet doll of the Water Hashira.</p>
+                </div>
+                <div class="doll-card">
+                    <img src="kimetsu-2.jpg" alt="Kanao Tsuyuri doll">
+                    <h4>Kanao Tsuyuri Doll</h4>
+                    <p>Handmade crochet Kanao Tsuyuri doll.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function showGroup(groupId) {
+            const allGroups = document.querySelectorAll('.anime-group');
+            allGroups.forEach(group => {
+                group.classList.remove('active');
+            });
+            document.getElementById(groupId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
